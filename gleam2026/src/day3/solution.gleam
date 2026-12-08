@@ -6,7 +6,7 @@ import gleam/string
 import simplifile
 
 pub fn main() {
-  let assert Ok(input) = simplifile.read(from: "./input/3.txt")
+  let assert Ok(input) = simplifile.read(from: "../input/3.txt")
   let set_of_trees =
     input
     |> string.trim

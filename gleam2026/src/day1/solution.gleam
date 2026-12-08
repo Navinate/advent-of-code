@@ -6,7 +6,7 @@ import gleam/string
 import simplifile
 
 pub fn main() {
-  let assert Ok(input) = simplifile.read(from: "./input/1.txt")
+  let assert Ok(input) = simplifile.read(from: "../input/1.txt")
 
   let aaa = iterate(dict.new(), string.split(input, "\n"))
 
