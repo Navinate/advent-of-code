@@ -1,21 +1,22 @@
-let code = "r?b?gb???"
+let code = "rgbrgbrg"
 
 let sequence = ["r", "o", "y", "g", "b", "v"]
 
-let answer = code
+let candidate = code
 
 let doesWork = true
 
-while (doesWork) {
-	let newAnswer = answer.slice(0, -1)
-	console.log("trying",newAnswer)
-	if (!doesItWork(newAnswer, code)) {
-		console.log(newAnswer, "doesnt work")
-		console.log(answer, "is the last thing to work")
-		break
+let smallestAnswer = candidate
+
+for (let i = candidate.length; i > 0; i--) {
+	console.log(`testing ${candidate}`)
+	if (doesItWork(candidate, code)) {
+		smallestAnswer = candidate
+		console.log("works")
 	}
-	answer = newAnswer
+	candidate = candidate.slice(0, -1)
 }
+console.log(smallestAnswer)
 
 
 
@@ -29,7 +30,7 @@ function doesItWork(segment: string, code: string) {
 	let candidate = repeated.substring(0, codeLength)
 	let matching = true
 	for (let i = 0; i < code.length; i++) {
-		if (candidate[i] !== code[i]) {
+		if (candidate[i] !== code[i] || code[i] === "?") {
 			matching = false
 		}
 	}
